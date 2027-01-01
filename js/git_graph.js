@@ -1,11 +1,15 @@
-//GitHubCalendar(".calendar", "your-username");
+document.getElementById("year").textContent = new Date().getFullYear();
 
-// or enable responsive functionality:
-GitHubCalendar(".calendar", "svenikea", { responsive: true });
-
-// Use a proxy
-GitHubCalendar(".calendar", "svenikea", {
-   proxy (username) {
-     return fetch(`https://github.com/github?user=${username}`)
-   }
-}).then(r => r.text())
+// Play each illustration only while it is on screen
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) =>
+        entry.target.classList.toggle("seen", entry.isIntersecting),
+      );
+    },
+    { threshold: 0.4 },
+  );
+  document.querySelectorAll(".job-art").forEach((art) => observer.observe(art));
+}
